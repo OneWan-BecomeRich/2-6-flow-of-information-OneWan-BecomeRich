@@ -1,0 +1,14 @@
+{
+  "tests": [
+    {
+      "name": "You submitted to GitHub a complete, working app.py program",
+      "setup": "pip install -r requirements.txt",
+      "run": "pytest test_app.py::test_output_type",
+      "input": "",
+      "output": "",
+      "comparison": "exact",
+      "timeout": 10,
+      "points": 5
+    }
+  ]
+}
