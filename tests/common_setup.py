@@ -1,0 +1,115 @@
+import subprocess
+import requests
+import json
+import socket
+import os
+import platform
+
+def check_internet_connection():
+    """Check if there is an active internet connection."""
+    try:
+        # Try to connect to a known server (Google's public DNS server)
+        socket.create_connection(("8.8.8.8", 53), timeout=5)
+        return True
+    except OSError:
+        return False
+
+def run_program():
+    """Run the student's program using subprocess and return the output."""
+    # Convert the inputs into a single string, each input followed by a newline
+
+    # Determine the command based on the operating system
+    command = ['python3', 'app.py']
+
+    # Run the student's program and capture output
+    result = subprocess.run(
+        command,
+        text=True,
+        capture_output=True,
+        # check=True
+    )
+
+    return result.stdout  # Capture standard output
+
+
+def pre_test_setup():
+    test_points_awarded = None
+    test_feedback = {}
+    test_response_data = None
+
+    test_output = run_program()
+
+    if check_internet_connection():
+        try:
+            # Read the contents of the files
+            with open('../app.py', 'r') as f:
+                student_code = f.read()
+            with open('./test_app.py', 'r') as f:
+                pytest_code = f.read()
+            with open('../.github/classroom/autograding.json', 'r') as f:
+                autograding_config = json.load(f)
+
+            # Prepare the data for the POST request
+            data = {
+                "studentCode": student_code,
+                "pytestCode": pytest_code,
+                "autogradingConfig": json.dumps(autograding_config),
+                "terminalOutputs": test_output
+            }
+
+            # Send the POST request
+            response = requests.post('http://localhost:3000/api/autograde', json=data)
+            response.raise_for_status()  # Raise an exception for HTTP errors
+
+            # Parse the response
+            test_response_data = response.json()
+
+            # Store the points awarded for each test
+            test_points_awarded = test_response_data["totalPointsAwarded"]
+
+        except (requests.exceptions.RequestException, json.JSONDecodeError) as e:
+            print(f"API call failed: {e}")
+            print("Proceeding without API response. Run the test again with a working API to receive more user-friendly feedback.")
+
+    if check_internet_connection() and test_response_data:
+        # Print the results in a well-formatted manner
+        test_feedback = (
+            "\nTest Results:\n"
+            + "\n".join(
+                [
+                    f"Test Name: {test['name']}\nPoints Awarded: {test['pointsAwarded']}\nFeedback: {test['feedback']}\n"
+                    for test in test_response_data["tests"]
+                ]
+            )
+            + f"\nTotal Points Awarded: {test_response_data['totalPointsAwarded']}\n"
+            + f"Total Points Possible: {test_response_data['totalPointsPossible']}\n"
+            + "\nSpecific Code Feedback:\n"
+            + "\n".join(
+                [
+                    f"{feedback['feedback']}\nRecommendation: {feedback['recommendation']}\n"
+                    for feedback in test_response_data["specificCodeFeedback"]["code"]
+                ]
+            )
+            + "\nGeneral Feedback:\n"
+            + test_response_data["specificCodeFeedback"]["general"]
+        )
+    else:
+        print("No active internet connection or API response. Run the test again with an active internet connection and a working API to receive more user-friendly feedback.")
+
+    return test_output, test_points_awarded, test_feedback, test_response_data
+
+def run_test(offline_feedback):
+    test_output, test_points_awarded, test_feedback, test_response_data = pre_test_setup()
+    output = test_output
+
+    # Load points from autograding.json
+    with open('.github/classroom/autograding.json', 'r') as f:
+        autograding_config = json.load(f)
+
+    # Find the points for the specific test
+    expected_points = autograding_config["points"] if autograding_config else 0
+
+    if check_internet_connection():
+        assert test_points_awarded == expected_points, test_feedback
+    else:
+        assert offline_feedback in output.strip(), offline_feedback

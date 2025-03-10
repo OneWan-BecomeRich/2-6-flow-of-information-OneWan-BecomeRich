@@ -18,24 +18,36 @@
 
 import subprocess
 import pytest
+from common_setup import pre_test_setup, check_internet_connection
 
 # Define the command to execute your Python script
 command = ["python", "app.py"]
 
-# Function to execute the command and capture output
-def run_program():
-    result = subprocess.run(command, text=True, capture_output=True)
-    return result.stdout
+def gather_data(file_path):
+    """Read the contents of a file and extract the list of dictionaries."""
+    data_list = []
+    start_reading = False
 
+    with open(file_path, 'r') as f:
+        for line in f:
+            if line.strip().startswith("data"):
+                start_reading = True
+                continue
+            if start_reading:
+                if line.strip() == "]":
+                    break
+                data_list.append(line.strip())
 
-# Test: Ensure output is one of "programming", "general", or "dad"
-def test_output_type():
-    output = run_program()
-    valid_types = ["programming", "general", "dad"]
+    return data_list
 
-    assert any(output.strip() == vtype for vtype in valid_types) , \
-        f"Output test failed. Expected one of {valid_types}, but got '{output.strip()}'"
-
+def test_all():
+    test_outputs, test_points_awarded, test_feedback, test_response_data = pre_test_setup()  # passing no tests means test everything
+    if check_internet_connection():
+        assert test_response_data['totalPointsAwarded'] == test_response_data['totalPointsPossible'], test_feedback
+    else:
+        ##Test 1
+        data = gather_data('../app.py')
+        assert len(data) >= 10, "Please ensure that your are pasting all of your api response data into the app.py file."
 
 if __name__ == "__main__":
     pytest.main()
