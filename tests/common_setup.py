@@ -39,14 +39,20 @@ def pre_test_setup():
 
     test_output = run_program()
 
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    app_path = os.path.join(script_dir, '..', 'app.py')
+    test_app_path = os.path.join(script_dir, 'test_app.py')
+
+    autograding_config_path = os.path.join(script_dir, '..', '.github', 'classroom', 'autograding.json')
+
     if check_internet_connection():
         try:
             # Read the contents of the files
-            with open('../app.py', 'r') as f:
+            with open(app_path, 'r') as f:
                 student_code = f.read()
-            with open('./test_app.py', 'r') as f:
+            with open(test_app_path, 'r') as f:
                 pytest_code = f.read()
-            with open('../.github/classroom/autograding.json', 'r') as f:
+            with open(autograding_config_path, 'r') as f:
                 autograding_config = json.load(f)
 
             # Prepare the data for the POST request

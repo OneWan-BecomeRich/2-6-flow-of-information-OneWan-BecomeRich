@@ -15,10 +15,13 @@
 # *                                                                           *
 # *****************************************************************************
 
-
+import os
 import subprocess
 import pytest
 from common_setup import pre_test_setup, check_internet_connection
+
+script_dir = os.path.dirname(os.path.abspath(__file__))
+app_path = os.path.join(script_dir, 'app.py')
 
 # Define the command to execute your Python script
 command = ["python", "app.py"]
@@ -45,8 +48,8 @@ def test_all():
     if check_internet_connection():
         assert test_response_data['totalPointsAwarded'] == test_response_data['totalPointsPossible'], test_feedback
     else:
-        ##Test 1
-        data = gather_data('../app.py')
+        ##Asserts for test "correct_api_response"
+        data = gather_data(app_path)
         assert len(data) >= 10, "Please ensure that your are pasting all of your api response data into the app.py file."
 
 if __name__ == "__main__":
