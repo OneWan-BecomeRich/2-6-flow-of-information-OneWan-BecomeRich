@@ -4,6 +4,7 @@ import json
 import socket
 import os
 import platform
+import sys
 
 def check_internet_connection():
     """Check if there is an active internet connection."""
@@ -19,7 +20,7 @@ def run_program():
     # Convert the inputs into a single string, each input followed by a newline
 
     # Determine the command based on the operating system
-    command = ['python3', 'app.py']
+    command = [sys.executable, 'app.py']
 
     # Run the student's program and capture output
     result = subprocess.run(
