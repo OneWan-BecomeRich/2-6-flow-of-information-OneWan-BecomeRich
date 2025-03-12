@@ -21,7 +21,7 @@ import pytest
 from common_setup import pre_test_setup, check_internet_connection
 
 script_dir = os.path.dirname(os.path.abspath(__file__))
-app_path = os.path.join(script_dir, 'app.py')
+app_path = os.path.join(script_dir, '..', 'app.py')
 
 # Define the command to execute your Python script
 command = ["python", "app.py"]

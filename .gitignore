@@ -332,5 +332,5 @@ ASALocalRun/
 *.DS_Store
 
 # Python Virutal Environments
-.venv/
+./
 venv/
