@@ -65,7 +65,7 @@ def pre_test_setup():
             }
 
             # Send the POST request
-            response = requests.post('http://localhost:3000/api/autograde', json=data)
+            response = requests.post('https://autograding-api-next.vercel.app/api/autograde', json=data)
             response.raise_for_status()  # Raise an exception for HTTP errors
 
             # Parse the response
@@ -109,12 +109,15 @@ def run_test(offline_feedback):
     test_output, test_points_awarded, test_feedback, test_response_data = pre_test_setup()
     output = test_output
 
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    autograding_config_path = os.path.join(script_dir, '..', '.github', 'classroom', 'autograding.json')
+
     # Load points from autograding.json
-    with open('.github/classroom/autograding.json', 'r') as f:
+    with open(autograding_config_path, 'r') as f:
         autograding_config = json.load(f)
 
-    # Find the points for the specific test
-    expected_points = autograding_config["points"] if autograding_config else 0
+    # Access the points value of the first test
+    expected_points = autograding_config["tests"][0]["points"] if autograding_config["tests"] else 0
 
     if check_internet_connection():
         assert test_points_awarded == expected_points, test_feedback
