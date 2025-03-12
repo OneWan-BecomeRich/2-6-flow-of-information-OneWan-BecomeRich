@@ -19,6 +19,7 @@ import os
 import subprocess
 import pytest
 from common_setup import pre_test_setup, check_internet_connection
+import json
 
 script_dir = os.path.dirname(os.path.abspath(__file__))
 app_path = os.path.join(script_dir, '..', 'app.py')
@@ -33,15 +34,25 @@ def gather_data(file_path):
 
     with open(file_path, 'r') as f:
         for line in f:
-            if line.strip().startswith("data"):
-                start_reading = True
-                continue
-            if start_reading:
-                if line.strip() == "]":
-                    break
-                data_list.append(line.strip())
+            # One line
+            if line.strip().startswith("data") and line.strip().endswith("]"):
+                # Extract the JSON string from the line
+                json_str = line[line.index('['):line.rindex(']') + 1]
+                # Parse the JSON string into a list of dictionaries
+                data_list = json.loads(json_str)
+                break
+            #     Multiple lines
+            else:
+                 if line.strip().startswith("data"):
+                    start_reading = True
+                    continue
+                 if start_reading:
+                    if line.strip() == "]":
+                        break
+                    data_list.append(line.strip())
 
     return data_list
+
 
 def test_all():
     test_outputs, test_points_awarded, test_feedback, test_response_data = pre_test_setup()  # passing no tests means test everything
