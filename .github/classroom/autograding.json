@@ -3,7 +3,7 @@
     {
       "name": "Correct API Response",
       "setup": "pip install -r requirements.txt",
-      "run": "pytest ./test/correct_api_response::correct_api_response -p no:warnings",
+      "run": "pytest ./tests/correct_api_response::correct_api_response -p no:warnings",
       "input": "",
       "output": "",
       "comparison": "exact",
