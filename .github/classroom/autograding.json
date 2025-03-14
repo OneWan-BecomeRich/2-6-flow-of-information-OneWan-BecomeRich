@@ -1,14 +1,14 @@
 {
   "tests": [
     {
-      "name": "You submitted to GitHub a complete, working app.py program",
+      "name": "Correct API Response",
       "setup": "pip install -r requirements.txt",
-      "run": "pytest test_app.py::test_output_type",
+      "run": "pytest ./tests/correct_api_response.py::test_correct_api_response -p no:warnings",
       "input": "",
       "output": "",
       "comparison": "exact",
       "timeout": 10,
-      "points": 20
+      "points": 5
     }
   ]
 }
