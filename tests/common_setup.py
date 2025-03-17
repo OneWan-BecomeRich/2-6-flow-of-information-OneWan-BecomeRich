@@ -6,7 +6,6 @@ import os
 import platform
 import sys
 
-
 def check_internet_connection():
     """Check if there is an active internet connection."""
     try:
@@ -16,13 +15,12 @@ def check_internet_connection():
     except OSError:
         return False
 
-
 def run_program():
     """Run the student's program using subprocess and return the output."""
     # Convert the inputs into a single string, each input followed by a newline
 
     # Determine the command based on the operating system
-    command = [sys.executable, "app.py"]
+    command = [sys.executable, 'app.py']
 
     # Run the student's program and capture output
     result = subprocess.run(
@@ -43,21 +41,19 @@ def pre_test_setup():
     test_output = run_program()
 
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    app_path = os.path.join(script_dir, "..", "app.py")
-    test_app_path = os.path.join(script_dir, "test_app.py")
+    app_path = os.path.join(script_dir, '..', 'app.py')
+    test_app_path = os.path.join(script_dir, 'test_app.py')
 
-    autograding_config_path = os.path.join(
-        script_dir, "..", ".github", "classroom", "autograding.json"
-    )
+    autograding_config_path = os.path.join(script_dir, '..', '.github', 'classroom', 'autograding.json')
 
     if check_internet_connection():
         try:
             # Read the contents of the files
-            with open(app_path, "r") as f:
+            with open(app_path, 'r') as f:
                 student_code = f.read()
-            with open(test_app_path, "r") as f:
+            with open(test_app_path, 'r') as f:
                 pytest_code = f.read()
-            with open(autograding_config_path, "r") as f:
+            with open(autograding_config_path, 'r') as f:
                 autograding_config = json.load(f)
 
             # Prepare the data for the POST request
@@ -66,13 +62,12 @@ def pre_test_setup():
                 "pytestCode": pytest_code,
                 "autogradingConfig": json.dumps(autograding_config),
                 "terminalOutputs": test_output,
-                "studentRepositoryName": os.path.basename(os.getcwd()),
+                "studentRepositoryName": os.path.basename(os.getcwd())
+
             }
 
             # Send the POST request
-            response = requests.post(
-                "https://autograding-api-next.vercel.app/api/autograde", json=data
-            )
+            response = requests.post('https://autograding-api-next.vercel.app/api/autograde', json=data)
             response.raise_for_status()  # Raise an exception for HTTP errors
 
             # Parse the response
@@ -83,9 +78,7 @@ def pre_test_setup():
 
         except (requests.exceptions.RequestException, json.JSONDecodeError) as e:
             print(f"API call failed: {e}")
-            print(
-                "Proceeding without API response. Run the test again with a working API to receive more user-friendly feedback."
-            )
+            print("Proceeding without API response. Run the test again with a working API to receive more user-friendly feedback.")
 
     if check_internet_connection() and test_response_data:
         # Print the results in a well-formatted manner
@@ -110,32 +103,23 @@ def pre_test_setup():
             + test_response_data["specificCodeFeedback"]["general"]
         )
     else:
-        print(
-            "No active internet connection or API response. Run the test again with an active internet connection and a working API to receive more user-friendly feedback."
-        )
+        print("No active internet connection or API response. Run the test again with an active internet connection and a working API to receive more user-friendly feedback.")
 
     return test_output, test_points_awarded, test_feedback, test_response_data
 
-
 def run_test(offline_feedback):
-    test_output, test_points_awarded, test_feedback, test_response_data = (
-        pre_test_setup()
-    )
+    test_output, test_points_awarded, test_feedback, test_response_data = pre_test_setup()
     output = test_output
 
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    autograding_config_path = os.path.join(
-        script_dir, "..", ".github", "classroom", "autograding.json"
-    )
+    autograding_config_path = os.path.join(script_dir, '..', '.github', 'classroom', 'autograding.json')
 
     # Load points from autograding.json
-    with open(autograding_config_path, "r") as f:
+    with open(autograding_config_path, 'r') as f:
         autograding_config = json.load(f)
 
     # Access the points value of the first test
-    expected_points = (
-        autograding_config["tests"][0]["points"] if autograding_config["tests"] else 0
-    )
+    expected_points = autograding_config["tests"][0]["points"] if autograding_config["tests"] else 0
 
     if check_internet_connection():
         assert test_points_awarded == expected_points, test_feedback
