@@ -61,7 +61,9 @@ def pre_test_setup():
                 "studentCode": student_code,
                 "pytestCode": pytest_code,
                 "autogradingConfig": json.dumps(autograding_config),
-                "terminalOutputs": test_output
+                "terminalOutputs": test_output,
+                "studentRepositoryName": os.path.basename(os.getcwd())
+
             }
 
             # Send the POST request
