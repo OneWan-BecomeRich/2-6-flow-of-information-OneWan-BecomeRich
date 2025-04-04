@@ -1,14 +1,14 @@
 {
   "tests": [
     {
-      "name": "Correct API Response",
+      "name": "Code properly extracts the data from the JSON object",
       "setup": "pip install -r requirements.txt",
       "run": "pytest ./tests/correct_api_response.py::test_correct_api_response -p no:warnings",
       "input": "",
       "output": "",
       "comparison": "exact",
       "timeout": 10,
-      "points": 5
+      "points": 20
     }
   ]
 }
