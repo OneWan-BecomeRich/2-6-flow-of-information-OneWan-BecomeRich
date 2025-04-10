@@ -22,16 +22,19 @@ def run_program():
     # Determine the command based on the operating system
     command = [sys.executable, 'app.py']
 
-    # Run the student's program and capture output
-    result = subprocess.run(
-        command,
-        text=True,
-        capture_output=True,
-        # check=True
-    )
-
-    return result.stdout  # Capture standard output
-
+    try:
+        # Run the student's program and capture output
+        result = subprocess.run(
+            command,
+            text=True,
+            capture_output=True,
+            check=True  # If check is True and the exit code was non-zero, it raises a CalledProcessError
+        )
+        return result.stdout  # Capture standard output
+    except subprocess.CalledProcessError as e:
+        return f"Error: {e.stderr}"  # Return the error message from stderr
+    except Exception as e:
+        return f"Unexpected error: {str(e)}"  # Handle any other exceptions
 
 def pre_test_setup():
     test_points_awarded = None
