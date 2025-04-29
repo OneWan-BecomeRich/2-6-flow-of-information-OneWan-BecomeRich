@@ -13,12 +13,14 @@ from central_setup.central_setup import (
     run_single_test,# this function is called by the test files that import it from this file: common_setup.py
 )
 
+program_name = 'app.py'
+
 def run_test(test_name, test_description, error_message):
     run_single_test(test_name, test_description, error_message, pre_test_setup)
 
 def logic_flow():
     """Logic to test if the program processes JSON data correctly."""
-    return run_program([])
+    return run_program([], program_name)
 
 def pre_test_setup(test_name=None):
     test_outputs = {}
