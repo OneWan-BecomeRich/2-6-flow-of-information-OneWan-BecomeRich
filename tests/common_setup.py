@@ -28,13 +28,9 @@ def pre_test_setup(test_name=None):
     test_feedback = ""
     test_response_data = None
 
-    if test_name:
-        if test_name == "flow":
-            test_outputs["flow"] = logic_flow()
-    else:
-        test_outputs = {
-            "flow": logic_flow()
-        }
+    test_outputs = {
+        test_name: logic_flow()
+    }
 
     if check_internet_connection():
         try:
