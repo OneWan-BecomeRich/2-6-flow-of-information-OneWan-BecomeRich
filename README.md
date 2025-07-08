@@ -1,3 +1,4 @@
+[![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-2972f46106e565e64193e422d61a12cf1da4916b45550586e14ef0a7c637dd04.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=19911586)
 # Your Task
 The goal of this activity is to use and practice your knowledge of Python dictionaries to understand the structure and function of a JSON object. Once you paste (or click) on the URL, a JSON object will be returned to you. Take a good look at it. See if you can identify all of the object's keys and their corresponding values. How many keys are there? How is the data structured? Where are the square brackets and where are the curly ones? Is it a dictionary of lists or a list of dictionaries? Can you use your understanding of lists to isolate one dictionary? Can you write a Python program that does that?
 
